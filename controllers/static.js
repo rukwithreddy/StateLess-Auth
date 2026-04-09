@@ -11,7 +11,6 @@ async function handleHome(req,res) {
     }
 
     return res.render("home");
-    
 }
 
 async function handleSignup(req,res) {

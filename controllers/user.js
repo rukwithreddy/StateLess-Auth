@@ -1,5 +1,4 @@
 const User = require("../models/users.js");
-const {v4: uuidv4} = require("uuid");
 const {setUser} = require("../service/auth.js");
 
 async function handleUserSignup(req,res) {
@@ -29,9 +28,8 @@ async function handleUserLogin(req,res) {
         });
     }
 
-    const sessionId = uuidv4();
-    setUser(sessionId,prevUser);
-    res.cookie("uid",sessionId);
+    const token = setUser(prevUser);
+    res.cookie("uid",token);
     return res.redirect("/")
 }
 

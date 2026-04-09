@@ -1,11 +1,17 @@
-const sessionIdToUserMap = new Map();
+const jwt = require("jsonwebtoken");
 
-function setUser(id,user) {
-    sessionIdToUserMap.set(id,user);
+
+function setUser(user) {
+    //returns a token
+    // jwt.sign({payload as object},key)
+    return jwt.sign({
+        _id: user._id,
+        email: user.email
+    },process.env.jwt_secret);
 }
 
-function getUser(id) {
-    return sessionIdToUserMap.get(id);
+function getUser(token) {
+    return jwt.verify(token,process.env.jwt_secret);
 }
 
 module.exports = {setUser,getUser};
